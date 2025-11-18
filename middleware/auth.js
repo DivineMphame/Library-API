@@ -8,8 +8,8 @@ passport.use(new GitHubStrategy({
     clientID: process.env.GITHUB_CLIENT_ID,
     clientSecret: process.env.GITHUB_CLIENT_SECRET,
     callbackURL: process.env.NODE_ENV === 'production'
-      ? `${process.env.RENDER_EXTERNAL_URL || 'https://library-api-eh22.onrender.com'}/api/auth/github/callback`
-      : "http://localhost:3000/api/auth/github/callback"
+      ? `${process.env.BACKEND_URL || process.env.RENDER_EXTERNAL_URL || 'https://library-api-eh22.onrender.com'}/api/auth/github/callback`
+      : `http://localhost:${process.env.PORT || 3000}/api/auth/github/callback`
   },
   async (accessToken, refreshToken, profile, done) => {
     try {
